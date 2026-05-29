@@ -1,13 +1,14 @@
 name: Dataset submission
-description: Submit metadata for suspected counterfeit Pokemon card data
+description: Submit a suspected counterfeit Pokemon card for review
 title: "[Dataset Submission]: <card name> - <set/card number>"
 labels: ["dataset-submission", "needs-review"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for contributing. Please do not include personal information.
-        If you need to upload images, use the official Google Form and paste the submission ID here.
+        Thank you for contributing to PokeAuthAI.
+
+        Please submit metadata here. If images are required, upload them through the official upload form and paste the submission ID below.
 
   - type: checkboxes
     id: consent
@@ -16,16 +17,19 @@ body:
       options:
         - label: I own these photos or have permission to share them.
           required: true
-        - label: I allow this submission to be reviewed for public dataset inclusion.
+        - label: I allow this submission to be reviewed for possible public dataset inclusion.
           required: true
         - label: The images do not contain personal information.
           required: true
 
   - type: input
-    id: form_submission_id
+    id: upload_submission_id
     attributes:
-      label: Google Form submission ID
+      label: Upload form submission ID
+      description: Paste the ID from the image upload form.
       placeholder: "FORM-2026-0001"
+    validations:
+      required: false
 
   - type: input
     id: card_name
@@ -48,15 +52,31 @@ body:
     attributes:
       label: Card number
       placeholder: "58/102"
+    validations:
+      required: false
 
   - type: dropdown
-    id: side
+    id: language
     attributes:
-      label: Image side
+      label: Card language
       options:
-        - front
-        - back
-        - both
+        - English
+        - Japanese
+        - Indonesian
+        - Korean
+        - Chinese
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: image_side
+    attributes:
+      label: Submitted image side
+      options:
+        - Front
+        - Back
+        - Both
     validations:
       required: true
 
@@ -64,6 +84,16 @@ body:
     id: counterfeit_indicators
     attributes:
       label: Why is this card suspected counterfeit?
-      placeholder: "Wrong font, incorrect holo pattern, unusual card stock, color mismatch, etc."
+      description: Mention visible indicators such as font, holo pattern, texture, color, border, print quality, card stock, or comparison evidence.
+      placeholder: "Example: font looks wrong, holo pattern does not match, back color is too dark, texture feels different."
     validations:
       required: true
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Optional. Do not include private personal data.
+      placeholder: "Bought from local market, compared with authentic copy, etc."
+    validations:
+      required: false
