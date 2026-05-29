@@ -1,0 +1,69 @@
+name: Dataset submission
+description: Submit metadata for suspected counterfeit Pokemon card data
+title: "[Dataset Submission]: <card name> - <set/card number>"
+labels: ["dataset-submission", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing. Please do not include personal information.
+        If you need to upload images, use the official Google Form and paste the submission ID here.
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: I own these photos or have permission to share them.
+          required: true
+        - label: I allow this submission to be reviewed for public dataset inclusion.
+          required: true
+        - label: The images do not contain personal information.
+          required: true
+
+  - type: input
+    id: form_submission_id
+    attributes:
+      label: Google Form submission ID
+      placeholder: "FORM-2026-0001"
+
+  - type: input
+    id: card_name
+    attributes:
+      label: Card name
+      placeholder: "Pikachu"
+    validations:
+      required: true
+
+  - type: input
+    id: set_name
+    attributes:
+      label: Set name
+      placeholder: "Base Set"
+    validations:
+      required: true
+
+  - type: input
+    id: card_number
+    attributes:
+      label: Card number
+      placeholder: "58/102"
+
+  - type: dropdown
+    id: side
+    attributes:
+      label: Image side
+      options:
+        - front
+        - back
+        - both
+    validations:
+      required: true
+
+  - type: textarea
+    id: counterfeit_indicators
+    attributes:
+      label: Why is this card suspected counterfeit?
+      placeholder: "Wrong font, incorrect holo pattern, unusual card stock, color mismatch, etc."
+    validations:
+      required: true
